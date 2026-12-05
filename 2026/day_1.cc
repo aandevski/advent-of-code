@@ -15,11 +15,7 @@ int main(int argc, char** argv) {
     for (auto x : ids) {
         counts[x]++;
     }
-    std::vector<std::pair<int64_t, int64_t>> counted_pairs;
-    std::transform(counts.begin(), counts.end(), std::back_inserter(counted_pairs), [](const auto& entry) -> std::pair<int64_t, int64_t> {
-        const auto& [id, count] = entry;
-        return std::make_pair(id, count);
-    });
+    std::vector<std::pair<int64_t, int64_t>> counted_pairs(counts.begin(), counts.end());
     std::sort(counted_pairs.begin(), counted_pairs.end(), [](const auto& a, const auto& b) {
         return a.second > b.second;
     });
