@@ -1,0 +1,28 @@
+#include <fstream>
+#include <string>
+#include <tuple>
+#include <vector>
+
+template <typename... Args>
+class InputParser {
+    public:
+        InputParser(std::ifstream& stream) : stream_(stream) {}
+
+        template <std::size_t I>
+        InputParser& ParseIntLines() {
+            std::vector<int64_t> numbers;
+            for (std::string line; std::getline(stream_, line); ) {
+                numbers.push_back(std::stoll(line));
+            }
+            std::get<I>(parsed_) = std::move(numbers);
+            return *this;
+        }
+
+        std::tuple<Args...> Build() && {
+            return std::move(parsed_);
+        }
+    private:
+        std::ifstream& stream_;
+        std::tuple<Args...> parsed_;
+};
+
