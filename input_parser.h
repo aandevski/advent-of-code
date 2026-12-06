@@ -18,6 +18,13 @@ class InputParser {
             return *this;
         }
 
+        template <std::size_t I>
+        InputParser& ParseStringLine() {
+            std::string& buffer = std::get<I>(parsed_);
+            std::getline(stream_, buffer);
+            return *this;
+        }
+
         std::tuple<Args...> Build() && {
             return std::move(parsed_);
         }
