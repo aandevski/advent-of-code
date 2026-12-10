@@ -9,12 +9,20 @@ class InputParser {
         InputParser(std::ifstream& stream) : stream_(stream) {}
 
         template <std::size_t I>
-        InputParser& ParseIntLines() {
+        InputParser& ParseIntLinesUntilEof() {
             std::vector<int64_t> numbers;
             for (std::string line; std::getline(stream_, line); ) {
                 numbers.push_back(std::stoll(line));
             }
             std::get<I>(parsed_) = std::move(numbers);
+            return *this;
+        }
+
+        template <std::size_t I>
+        InputParser& ParseStringsUntilEof() {
+            for (std::string line; std::getline(stream_, line); ) {
+                std::get<I>(parsed_).push_back(std::move(line));
+            }
             return *this;
         }
 
